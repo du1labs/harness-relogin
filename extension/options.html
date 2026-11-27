@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>harness-relogin confirm</title>
+<style>body{font:14px system-ui;max-width:560px;margin:2rem auto}label{display:block;margin:1rem 0}</style>
+<h1>harness-relogin confirm</h1>
+<p><b>Risk:</b> auto-confirming skips the check that the sign-in code is yours. A fake page could
+send you a code that is not yours. Set an expected code to keep that check.</p>
+<label><input type="checkbox" id="auto"> Auto-confirm the AWS device sign-in page (off by default)</label>
+<label>Expected code (optional, e.g. ABCD-EFGH; clicks only when the page shows this code)
+  <br><input id="code" placeholder="leave empty to accept any code"></label>
+<button id="save">Save</button> <span id="msg"></span>
+<script src="options.js"></script>

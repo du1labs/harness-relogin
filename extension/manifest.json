@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "harness-relogin confirm",
+  "version": "0.1.0",
+  "description": "Optional: auto-confirms the AWS device sign-in page when a harness re-login opens it. Off by default.",
+  "permissions": ["storage"],
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": ["https://*.signin.aws/platform/*"],
+      "js": ["main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://*.signin.aws/platform/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
