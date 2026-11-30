@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# PATH shim so tools that run `kiro-cli` by name (Orca: `kiro-cli chat --tui`) go through the
+# launcher wrapper. Put this directory ahead of the real kiro-cli on PATH.
+# KIRO_REAL is pinned so the wrapper never finds this shim and calls itself.
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export KIRO_REAL="${KIRO_REAL:-$HOME/.local/bin/kiro-cli}"
+exec "$HERE/../kiro-cli-wrapper.sh" "$@"
